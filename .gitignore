@@ -8,3 +8,4 @@ public/*.bak_*
 id_ed25519*
 *secret*
 node_modules/
+tools/*.bak_*

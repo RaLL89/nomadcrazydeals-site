@@ -58,7 +58,8 @@ def num(s):
 
 
 def euro(n):
-    return ("%.2f" % n).replace(".", ",") + " €"
+    """1199.0 -> '1.199,00 €' (punto per le migliaia, come su Amazon.it)."""
+    return f"{n:,.2f}".replace(",", "§").replace(".", ",").replace("§", ".") + " €"
 
 
 def local(dt):
@@ -230,18 +231,17 @@ def iso(ts):
     return local(ts).isoformat(timespec="minutes")
 
 
-def flags(r, bomb):
-    out = []
-    if bomb:
-        out.append('<span class="flag flag-bomb">🔥 Bomba</span>')
-    if r["timed"]:
-        out.append(f'<span class="flag flag-time" data-end="{r["timed"]}">⚡ A tempo</span>')   # il browser lo toglie dopo la scadenza
-    return f'<span class="flags">{"".join(out)}</span>' if out else ""
+def flags(r):
+    """12/12: resta solo l'etichetta 'A tempo' (scadenza data da Amazon). Il bollino 'Bomba' sulle offerte dal 40% in su
+    ripeteva la percentuale gia' scritta accanto: per quelle c'e' il filtro 'Sconto dal 40%' (data-off)."""
+    if not r["timed"]:
+        return ""
+    return f'<span class="flags"><span class="flag flag-time" data-end="{r["timed"]}">A tempo</span></span>'   # il browser lo toglie dopo la scadenza
 
 
 def hero_card(r, cls):
     return (f'      <a href="{E(r["url"])}" target="_blank" rel="sponsored nofollow noopener" class="p-card {cls}">\n'
-            f'        <div class="img"><img src="{E(r["img"])}" alt="{E(r["head"])}" width="500" height="500" fetchpriority="high"><span class="badge">−{r["s"]}%</span>{flags(r, True)}</div>\n'
+            f'        <div class="img"><img src="{E(r["img"])}" alt="{E(r["head"])}" width="500" height="500"><span class="badge">−{r["s"]}%</span>{flags(r)}</div>\n'
             f'        <div class="body"><div class="name">{E(r["short"])}</div><div class="price"><span class="now">{euro(r["nn"])}</span>'
             f'<span class="was">{euro(r["on"])}</span><span class="save">risparmi {round(r["on"] - r["nn"])} €</span></div></div>\n'
             f'      </a>')
@@ -262,7 +262,7 @@ def deal(r, now):
     saved = round(r["on"] - r["nn"])
     return (f'      <article class="deal" data-cat="{r["cat"]}" data-off="{r["s"]}" data-price="{r["nn"]:.2f}" data-ts="{ts}" data-q="{E(search_text(r))}">\n'
             f'        <div class="thumb"><img src="{E(r["img"])}" alt="" width="500" height="500" loading="lazy" decoding="async">'
-            f'<span class="off-badge">−{r["s"]}%</span>{flags(r, r["s"] >= 40)}</div>\n'
+            f'<span class="off-badge">−{r["s"]}%</span>{flags(r)}</div>\n'
             f'        <div class="content">\n'
             f'          <p class="meta"><span class="cat">{CAT_META.get(r["cat"], CAT_LABEL[r["cat"]])}</span> · <time datetime="{iso(r["ts"])}" data-ts="{ts}">{when(r["ts"], now)}</time></p>\n'
             f'          <h3>{E(r["head"])}</h3>\n'
