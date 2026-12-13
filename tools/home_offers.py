@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offerte della home (v4, 09/11/2026): gira su CT102 e legge posts_history.json.
+"""Offerte della home (v5, 14/12/2026: markup della home "catalogo"; selezione invariata dalla v4 del 09/11/2026): gira su CT102 e legge posts_history.json.
 Stampa due blocchi separati da <!--SPLIT-->: le 3 "offerte bomba" in alto e la griglia filtrabile della sezione offerte.
 
 Filtri (invariati dal 26/10): non terminati, blocklist titoli/brand, titoli rotti, entrambi i prezzi e sconto >= 12%,
@@ -240,11 +240,13 @@ def flags(r):
 
 
 def hero_card(r, cls):
-    return (f'      <a href="{E(r["url"])}" target="_blank" rel="sponsored nofollow noopener" class="p-card {cls}">\n'
-            f'        <div class="img"><img src="{E(r["img"])}" alt="{E(r["head"])}" width="500" height="500"><span class="badge">−{r["s"]}%</span>{flags(r)}</div>\n'
-            f'        <div class="body"><div class="name">{E(r["short"])}</div><div class="price"><span class="now">{euro(r["nn"])}</span>'
-            f'<span class="was">{euro(r["on"])}</span><span class="save">risparmi {round(r["on"] - r["nn"])} €</span></div></div>\n'
-            f'      </a>')
+    """Riquadro dell'apertura (home "catalogo", 14/12/2026). La classe p-card resta: update_site.sh la cerca
+    per capire che il generatore ha prodotto qualcosa."""
+    return (f'<a class="p-card t up {cls}" href="{E(r["url"])}" target="_blank" rel="sponsored nofollow noopener">\n'
+            f'  <span class="t-pic"><img src="{E(r["img"])}" alt="" width="500" height="500"><b class="off">−{r["s"]}%</b></span>\n'
+            f'  <span class="t-name">{E(r["short"])}</span>\n'
+            f'  <span class="t-price"><strong>{euro(r["nn"])}</strong> <s>{euro(r["on"])}</s></span>\n'
+            f'</a>')
 
 
 def search_text(r):
@@ -257,20 +259,15 @@ def search_text(r):
     return " ".join(out)
 
 
-def deal(r, now):
+def deal(r, i):
+    """Riquadro della griglia; c0..c3 e' la tinta a rotazione."""
     ts = int(r["ts"].timestamp())
-    saved = round(r["on"] - r["nn"])
-    return (f'      <article class="deal" data-cat="{r["cat"]}" data-off="{r["s"]}" data-price="{r["nn"]:.2f}" data-ts="{ts}" data-q="{E(search_text(r))}">\n'
-            f'        <div class="thumb"><img src="{E(r["img"])}" alt="" width="500" height="500" loading="lazy" decoding="async">'
-            f'<span class="off-badge">−{r["s"]}%</span>{flags(r)}</div>\n'
-            f'        <div class="content">\n'
-            f'          <p class="meta"><span class="cat">{CAT_META.get(r["cat"], CAT_LABEL[r["cat"]])}</span> · <time datetime="{iso(r["ts"])}" data-ts="{ts}">{when(r["ts"], now)}</time></p>\n'
-            f'          <h3>{E(r["head"])}</h3>\n'
-            f'          <div class="price-row"><span class="now">{euro(r["nn"])}</span><span class="was">{euro(r["on"])}</span></div>\n'
-            f'          <p class="saved">Risparmi {saved} €</p>\n'
-            f'          <a href="{E(r["url"])}" target="_blank" rel="sponsored nofollow noopener" class="btn-sm" aria-label="Vedi su Amazon: {E(r["head"])}">Vedi su Amazon</a>\n'
-            f'        </div>\n'
-            f'      </article>')
+    return (f'<li class="it c{i % 4}" data-r data-cat="{r["cat"]}" data-off="{r["s"]}" data-price="{r["nn"]:.2f}" data-ts="{ts}" data-q="{E(search_text(r))}">\n'
+            f'<a href="{E(r["url"])}" target="_blank" rel="sponsored nofollow noopener">\n'
+            f'  <span class="it-pic"><img src="{E(r["img"])}" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−{r["s"]}%</b></span>\n'
+            f'  <span class="it-name">{E(r["short"])}</span>\n'
+            f'  <span class="it-price"><strong>{euro(r["nn"])}</strong> <s>{euro(r["on"])}</s></span>\n'
+            f'</a></li>')
 
 
 def main():
@@ -280,16 +277,17 @@ def main():
     if not hero:
         raise SystemExit("nessuna offerta selezionabile: il sito resta com'era")
     grid, window = pick_grid(rows, hero)
-    print("\n".join(hero_card(r, c) for r, c in zip(hero, ("pc1", "pc2", "pc3"))))
+    print("\n".join(hero_card(r, c) for r, c in zip(hero, ("h0", "h1", "h2"))))
     print("<!--SPLIT-->")
     loc = local(now)
-    print(f'      <p class="updated" data-window="{window}">Aggiornato <time datetime="{loc.isoformat(timespec="minutes")}" data-ts="{int(now.timestamp())}" data-fmt="upd">oggi alle {loc.strftime("%H:%M")}</time></p>')
     if grid:
-        print('      <div class="deals" id="deals">')
-        print("\n".join(deal(r, now) for r in grid))
-        print('      </div>')
+        print('<ul class="grid" id="grid">')
+        print("\n".join(deal(r, i) for i, r in enumerate(grid)))
+        print('</ul>')
     else:
-        print('      <p class="empty">Le altre offerte di questi giorni sono sul canale Telegram.</p>')
+        print('<ul class="grid" id="grid"></ul>')
+        print('<p class="empty">Le altre offerte di questi giorni sono sul canale Telegram.</p>')
+    print(f'<p class="note" data-window="{window}">Aggiornato <time datetime="{loc.isoformat(timespec="minutes")}" data-ts="{int(now.timestamp())}" data-fmt="upd">oggi alle {loc.strftime("%H:%M")}</time>. I prezzi possono cambiare: vale quello che vedi su Amazon.</p>')
     sys.stderr.write(f"home_offers v4: hero={len(hero)} griglia={len(grid)} finestra={window}h categorie="
                      f"{ {k: sum(r['cat'] == k for r in grid) for k in CAT_LABEL} }\n")
 
