@@ -45,6 +45,7 @@ h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
 .btn{display:inline-block;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px;padding:17px 26px;transition:transform .15s ease,background .15s ease}
 .btn:hover{background:#000;transform:translateY(-2px)}.btn:active{transform:translateY(0) scale(.98)}
 .off{position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:800;font-size:15px;padding:6px 10px;font-variant-numeric:tabular-nums}
+.tm{position:absolute;right:0;top:0;background:var(--yellow);color:var(--ink);font-weight:700;font-size:15px;padding:6px 10px}
 s{color:var(--muted);font-weight:400}
 
 /* apertura */
@@ -62,7 +63,7 @@ s{color:var(--muted);font-weight:400}
 .hero-r{background:var(--yellow);padding:var(--m);display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:minmax(0,1fr) minmax(0,1fr);gap:10px;min-height:0}
 .t{position:relative;display:flex;flex-direction:column;background:var(--t0);padding:16px;min-height:0;transition:transform .2s ease}
 .t:hover{transform:translateY(-4px)}.t:active{transform:translateY(0)}
-.t-pic{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:26px 8px 12px}
+.t-pic{position:static;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:26px 8px 12px}
 .t-pic img{height:100%;width:100%;min-height:0;object-fit:contain;mix-blend-mode:multiply;transition:transform .3s ease}
 .t:hover .t-pic img{transform:scale(1.05)}
 .t-name{font-weight:500;font-size:15px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -177,12 +178,12 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
   <span class="t-price"><strong>848,79 €</strong> <s>1.199,00 €</s></span>
 </a>
 <a class="p-card t up h1" href="https://www.amazon.it/dp/B0HFXHBK8T?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_B_20261213_tech_fam" target="_blank" rel="sponsored nofollow noopener">
-  <span class="t-pic"><img src="https://m.media-amazon.com/images/I/41lxTB+hqIL._SL500_.jpg" alt="" width="500" height="500"><b class="off">−57%</b></span>
+  <span class="t-pic"><img src="https://m.media-amazon.com/images/I/41lxTB+hqIL._SL500_.jpg" alt="" width="500" height="500"><b class="off">−57%</b><b class="tm" data-end="1797807599">A tempo</b></span>
   <span class="t-name">Haier M90 Smart TV Mini LED 55&#x27;&#x27;, 4K, Dolby Vision</span>
   <span class="t-price"><strong>474,00 €</strong> <s>1.099,00 €</s></span>
 </a>
 <a class="p-card t up h2" href="https://www.amazon.it/dp/B0FVFNGXSM?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_C_20261212_cucina_casa_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="t-pic"><img src="https://m.media-amazon.com/images/I/31lVDlhjgjL._SL500_.jpg" alt="" width="500" height="500"><b class="off">−40%</b></span>
+  <span class="t-pic"><img src="https://m.media-amazon.com/images/I/31lVDlhjgjL._SL500_.jpg" alt="" width="500" height="500"><b class="off">−40%</b><b class="tm" data-end="1797375599">A tempo</b></span>
   <span class="t-name">Dyson Clean+Wash Hygiene Lavapavimenti Elettrico</span>
   <span class="t-price"><strong>299,00 €</strong> <s>499,00 €</s></span>
 </a>
@@ -199,7 +200,7 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
 <ul class="grid" id="grid">
 <li class="it c0" data-r data-cat="beauty" data-off="38" data-price="79.99" data-ts="1797194595" data-q="cecotec spazzola aria calda modellatore lisciatore, 14 testine lisciatore - tecnologia coanda ceramiccare 14in1 airglisse black. 1400w, motore digitale, 3 temperature modellatori capelli multifunzione beauty">
 <a href="https://www.amazon.it/dp/B0D79G6RDY?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_B_20261213_altro_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/51eRoHv6S5L._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−38%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/51eRoHv6S5L._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−38%</b><b class="tm" data-end="1798757999">A tempo</b></span>
   <span class="it-name">Cecotec Spazzola Aria Calda Modellatore Lisciatore</span>
   <span class="it-price"><strong>79,99 €</strong> <s>129,90 €</s></span>
 </a></li>
@@ -211,31 +212,31 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
 </a></li>
 <li class="it c2" data-r data-cat="tech" data-off="38" data-price="159.99" data-ts="1797187973" data-q="smartphone realme p4 lite 4g 4g, 4gb+256gb, display lcd hd 120hz 6,8&quot;, batteria titan 6600mah, ricarica 15w, inversa 6w, ip64, sistema next ai, grigio (senza caricabatterie) cellulari e tech">
 <a href="https://www.amazon.it/dp/B0GY4M2J1T?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_B_20261213_tech_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41HBUB0YQiL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−38%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41HBUB0YQiL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−38%</b><b class="tm" data-end="1797807599">A tempo</b></span>
   <span class="it-name">Smartphone realme P4 Lite 4G</span>
   <span class="it-price"><strong>159,99 €</strong> <s>259,99 €</s></span>
 </a></li>
 <li class="it c3" data-r data-cat="tech" data-off="56" data-price="44.00" data-ts="1797183942" data-q="eastpak provider 33l zaino scuola grande multi-scomparto laptop 15&quot; zaini casual tech">
 <a href="https://www.amazon.it/dp/B092343CZ9?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_B_20261213_tech_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/311IpnP8klL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−56%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/311IpnP8klL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−56%</b><b class="tm" data-end="1797807599">A tempo</b></span>
   <span class="it-name">Eastpak Provider 33L Zaino Scuola Grande Multi-Scomparto</span>
   <span class="it-price"><strong>44,00 €</strong> <s>100,00 €</s></span>
 </a></li>
 <li class="it c0" data-r data-cat="moda" data-off="43" data-price="113.99" data-ts="1797181271" data-q="tommy hilfiger core packable riciclata giacca uomo mw0mw39990 altre giacche giacche, blu, xl, blu (cielo del deserto), xl da moda">
 <a href="https://www.amazon.it/dp/B0D2J91B1K?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_C_20261213_moda_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41UaAk2jrqL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−43%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41UaAk2jrqL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−43%</b><b class="tm" data-end="1797807599">A tempo</b></span>
   <span class="it-name">Tommy Hilfiger CORE PACKABLE RICICLATA GIACCA Uomo</span>
   <span class="it-price"><strong>113,99 €</strong> <s>199,90 €</s></span>
 </a></li>
 <li class="it c1" data-r data-cat="casa" data-off="53" data-price="949.00" data-ts="1797180183" data-q="dreame a2 3000 robot tagliaerba, connessione wireless senza rtk, 3000m2, lidar 3d a 360° e visione ia per 3000m2 | ia, capacità di salita fino al 50 % (26,5°), taglio precisione edgemaster da 5 cm tagliaerba casa &amp; cucina">
 <a href="https://www.amazon.it/dp/B0DWFW56NX?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_B_20261213_cucina_casa_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/4158DsM+s5L._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−53%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/4158DsM+s5L._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−53%</b><b class="tm" data-end="1797807599">A tempo</b></span>
   <span class="it-name">DREAME A2 3000 Robot Tagliaerba</span>
   <span class="it-price"><strong>949,00 €</strong> <s>1.999,00 €</s></span>
 </a></li>
 <li class="it c2" data-r data-cat="altro" data-off="36" data-price="249.99" data-ts="1797178857" data-q="greenworks 40v tagliaerba a batteria per prati fino 500m2 500m2, ampiezza di taglio 41cm, sacca da 50l con due batterie 2ah e 1 caricabatterie, garanzia 3 anni-g40lm41k2x lama rotante altro">
 <a href="https://www.amazon.it/dp/B06WW7CLX3?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_B_20261213_altro_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/418UD57z-eL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−36%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/418UD57z-eL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−36%</b><b class="tm" data-end="1797807599">A tempo</b></span>
   <span class="it-name">Greenworks 40V Tagliaerba a Batteria</span>
   <span class="it-price"><strong>249,99 €</strong> <s>389,99 €</s></span>
 </a></li>
@@ -247,7 +248,7 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
 </a></li>
 <li class="it c0" data-r data-cat="beauty" data-off="58" data-price="99.99" data-ts="1797168929" data-q="oral-b io 5 spazzolino elettrico, 3 testina di ricambio, custodia, nero, ricaricabile, custodia da viaggio con nero | testine ricambio per viaggio, sensore pressione, pulizia denti spazzolini elettrici rotanti beauty">
 <a href="https://www.amazon.it/dp/B0B5B2CQCZ?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_B_20261213_bellezza_salute_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/51VcF4SZP9L._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−58%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/51VcF4SZP9L._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−58%</b><b class="tm" data-end="1797980399">A tempo</b></span>
   <span class="it-name">Oral-B iO 5 Spazzolino Elettrico, 3 Testina di Ricambio</span>
   <span class="it-price"><strong>99,99 €</strong> <s>239,99 €</s></span>
 </a></li>
@@ -259,7 +260,7 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
 </a></li>
 <li class="it c2" data-r data-cat="altro" data-off="35" data-price="38.94" data-ts="1797160194" data-q="panasonic kx-ts880exb telefono fisso a filo con vivavoce e identificativo del chiamante chiamante, sistema telefonico integrato, rubrica, richiamata tocco singolo, blocco della selezione, porta dati, nero telefoni analogici altro">
 <a href="https://www.amazon.it/dp/B005IZGHZE?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_A_20261213_altro_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41dxvkDA5VL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−35%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41dxvkDA5VL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−35%</b><b class="tm" data-end="1797807599">A tempo</b></span>
   <span class="it-name">Panasonic KX-TS880EXB Telefono Fisso a Filo</span>
   <span class="it-price"><strong>38,94 €</strong> <s>59,99 €</s></span>
 </a></li>
@@ -283,7 +284,7 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
 </a></li>
 <li class="it c2" data-r data-cat="tech" data-off="50" data-price="44.99" data-ts="1797148881" data-q="philips avent dect audio baby monitor monitor, bidirezionale, nessuna interferenza, portata di 330 metri, durata della batteria 24 ore, modalità smart eco, luce notturna, scd503/26 per neonati tech">
 <a href="https://www.amazon.it/dp/B07FMM2W12?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_C_20261213_tech_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41A6dJOLXXL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−50%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41A6dJOLXXL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−50%</b><b class="tm" data-end="1797980399">A tempo</b></span>
   <span class="it-name">Philips Avent DECT Audio Baby Monitor</span>
   <span class="it-price"><strong>44,99 €</strong> <s>89,99 €</s></span>
 </a></li>
@@ -301,25 +302,25 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
 </a></li>
 <li class="it c1" data-r data-cat="tech" data-off="38" data-price="83.59" data-ts="1797101217" data-q="armani exchange orologio per uomo uomo, movimento cronografo al quarzo e cassa da 46 mm con cinturino in acciaio, tono argento blu orologi polso tech">
 <a href="https://www.amazon.it/dp/B00NUXMEVW?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_A_20261212_tech_fam" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41alwWaD4iL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−38%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41alwWaD4iL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−38%</b><b class="tm" data-end="1797807599">A tempo</b></span>
   <span class="it-name">Armani Exchange Orologio per uomo</span>
   <span class="it-price"><strong>83,59 €</strong> <s>135,00 €</s></span>
 </a></li>
 <li class="it c2" data-r data-cat="moda" data-off="42" data-price="116.69" data-ts="1797098870" data-q="columbia oak harbor ii insulated jacket, giacca invernale uomo, collegiate navy, taglia s giacche da uomo moda">
 <a href="https://www.amazon.it/dp/B0DLQRQK1W?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_C_20261212_moda_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/417FsNqJ4LL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−42%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/417FsNqJ4LL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−42%</b><b class="tm" data-end="1797807599">A tempo</b></span>
   <span class="it-name">Columbia Oak Harbor II Insulated Jacket</span>
   <span class="it-price"><strong>116,69 €</strong> <s>200,00 €</s></span>
 </a></li>
 <li class="it c3" data-r data-cat="casa" data-off="55" data-price="26.90" data-ts="1797097902" data-q="babyliss smooth finish 1200, lisciare, modellare e dare volume, tecnologia ionica &amp; ceramica, 4 accessori, 1200w 1200 – spazzola ad aria calda 4-in-1 per asciugare, 1200w, nero/rosa, as122e modellatori capelli casa cucina">
 <a href="https://www.amazon.it/dp/B0DDCHNPBR?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_C_20261212_casa_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41sSqtAaIQL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−55%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/41sSqtAaIQL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−55%</b><b class="tm" data-end="1797980399">A tempo</b></span>
   <span class="it-name">BaByliss Smooth Finish 1200, Lisciare</span>
   <span class="it-price"><strong>26,90 €</strong> <s>59,90 €</s></span>
 </a></li>
 <li class="it c0" data-r data-cat="altro" data-off="50" data-price="159.00" data-ts="1797090830" data-q="hisense hia64uk piano cottura ad induzione induzione, larghezza 59 cm, 4 zone, potenza max 7000 w, power boost, timer, vetroceramica easy clean nero piani altro">
 <a href="https://www.amazon.it/dp/B0DXL2QGTN?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_B_20261212_altro_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/31ocCyCi4LL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−50%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/31ocCyCi4LL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−50%</b><b class="tm" data-end="1797807599">A tempo</b></span>
   <span class="it-name">Hisense HIA64UK Piano Cottura ad Induzione</span>
   <span class="it-price"><strong>159,00 €</strong> <s>319,00 €</s></span>
 </a></li>
@@ -337,12 +338,12 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
 </a></li>
 <li class="it c3" data-r data-cat="tech" data-off="57" data-price="12.99" data-ts="1797068748" data-q="belkin boostcharge caricatore usb c 45w, ricarica rapida da parete, per iphone duo, 18, galaxy parete | muro compatto pd 3.1 pps type c, galaxy, google pixel, macbook caricabatterie cellulari tech">
 <a href="https://www.amazon.it/dp/B0F6YBL6N4?tag=nomadcrazydea-21&amp;linkCode=ogi&amp;th=1&amp;psc=1&amp;ascsubtag=hook_C_20261212_tech_nd" target="_blank" rel="sponsored nofollow noopener">
-  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/1167myeCpCL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−57%</b></span>
+  <span class="it-pic"><img src="https://m.media-amazon.com/images/I/1167myeCpCL._SL500_.jpg" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−57%</b><b class="tm" data-end="1797807599">A tempo</b></span>
   <span class="it-name">Belkin BoostCharge Caricatore USB C 45W</span>
   <span class="it-price"><strong>12,99 €</strong> <s>29,99 €</s></span>
 </a></li>
 </ul>
-<p class="note" data-window="48">Aggiornato <time datetime="2026-12-14T00:53+01:00" data-ts="1797205988" data-fmt="upd">oggi alle 00:53</time>. I prezzi possono cambiare: vale quello che vedi su Amazon.</p>
+<p class="note" data-window="48">Aggiornato <time datetime="2026-12-14T01:12+01:00" data-ts="1797207174" data-fmt="upd">oggi alle 01:12</time>. I prezzi possono cambiare: vale quello che vedi su Amazon.</p>
 <!--DEALS2_END-->
   <p class="empty" id="empty" hidden>Nessuna offerta trovata. Prova con un'altra parola.</p>
 </section>
@@ -366,7 +367,7 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
 <footer class="foot">
   <div class="ft ft1"><p>Offerte Amazon ogni giorno, su Telegram.</p><small>NomadCrazyDeals partecipa al Programma Affiliazione Amazon EU. In qualità di Affiliato Amazon ricevo un guadagno dagli acquisti idonei. Vale il prezzo mostrato su Amazon.it al momento dell'acquisto.</small></div>
   <div class="ft ft2"><ul><li><a href="/note-legali/">Note legali e link affiliati</a></li><li><a href="/privacy/">Privacy</a></li><li><a href="/termini/">Termini</a></li></ul><span>© 2026 · Fatto a Roma</span></div>
-  <div class="ft ft3"><ul><li><a href="https://t.me/NomadCrazyDeals">Telegram</a></li><li><a href="https://www.instagram.com/nomadcrazydeals/">Instagram</a></li><li><a href="https://www.youtube.com/@NomadCrazyDeals">YouTube</a></li><li><a href="https://www.tiktok.com/@nomadcrazydeals">TikTok</a></li><li><a href="https://www.amazon.it/shop/nomadcrazydea?tag=nomadcrazydea-21">Vetrina Amazon</a></li></ul></div>
+  <div class="ft ft3"><ul><li><a href="https://t.me/NomadCrazyDeals" target="_blank" rel="noopener">Telegram</a></li><li><a href="https://www.instagram.com/nomadcrazydeals/" target="_blank" rel="noopener">Instagram</a></li><li><a href="https://www.youtube.com/@NomadCrazyDeals" target="_blank" rel="noopener">YouTube</a></li><li><a href="https://www.tiktok.com/@nomadcrazydeals" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.amazon.it/shop/nomadcrazydea?tag=nomadcrazydea-21" target="_blank" rel="sponsored nofollow noopener">Vetrina Amazon</a></li></ul></div>
   <div class="ft ft4">NomadCrazyDeals</div>
   <a class="ft ft5" href="https://t.me/NomadCrazyDeals" target="_blank" rel="noopener"><span>Unisciti<br>al canale</span><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M14 58 58 14M24 14h34v34"/></svg></a>
 </footer>
@@ -383,6 +384,7 @@ document.getElementById('count').textContent=vis.length+(vis.length===1?' offert
 chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});c.classList.add('on');c.setAttribute('aria-pressed','true');st.f=c.dataset.f;run()})});
 q.addEventListener('input',function(){st.q=q.value.trim().toLowerCase();run()});so.addEventListener('change',function(){st.s=so.value;run()});
 its.forEach(function(i,n){big(i,n,its.length)});document.getElementById('count').textContent=its.length+(its.length===1?' offerta':' offerte');
+[].forEach.call(document.querySelectorAll('.tm[data-end]'),function(f){if(+f.dataset.end*1000<Date.now())f.remove()});
 [].forEach.call(document.querySelectorAll('time[data-fmt=upd]'),function(t){var d=new Date(t.dataset.ts*1000),n=new Date(),p=function(x){return(x<10?'0':'')+x},hm=p(d.getHours())+':'+p(d.getMinutes());var g=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);t.textContent=g===0?'oggi alle '+hm:g===1?'ieri alle '+hm:'il '+d.getDate()+'/'+(d.getMonth()+1)+' alle '+hm});})();
 
 (function(){var els=[].slice.call(document.querySelectorAll('[data-r]'));

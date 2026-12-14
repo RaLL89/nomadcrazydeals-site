@@ -236,14 +236,14 @@ def flags(r):
     ripeteva la percentuale gia' scritta accanto: per quelle c'e' il filtro 'Sconto dal 40%' (data-off)."""
     if not r["timed"]:
         return ""
-    return f'<span class="flags"><span class="flag flag-time" data-end="{r["timed"]}">A tempo</span></span>'   # il browser lo toglie dopo la scadenza
+    return f'<b class="tm" data-end="{r["timed"]}">A tempo</b>'   # il browser lo toglie dopo la scadenza
 
 
 def hero_card(r, cls):
     """Riquadro dell'apertura (home "catalogo", 14/12/2026). La classe p-card resta: update_site.sh la cerca
     per capire che il generatore ha prodotto qualcosa."""
     return (f'<a class="p-card t up {cls}" href="{E(r["url"])}" target="_blank" rel="sponsored nofollow noopener">\n'
-            f'  <span class="t-pic"><img src="{E(r["img"])}" alt="" width="500" height="500"><b class="off">−{r["s"]}%</b></span>\n'
+            f'  <span class="t-pic"><img src="{E(r["img"])}" alt="" width="500" height="500"><b class="off">−{r["s"]}%</b>{flags(r)}</span>\n'
             f'  <span class="t-name">{E(r["short"])}</span>\n'
             f'  <span class="t-price"><strong>{euro(r["nn"])}</strong> <s>{euro(r["on"])}</s></span>\n'
             f'</a>')
@@ -264,7 +264,7 @@ def deal(r, i):
     ts = int(r["ts"].timestamp())
     return (f'<li class="it c{i % 4}" data-r data-cat="{r["cat"]}" data-off="{r["s"]}" data-price="{r["nn"]:.2f}" data-ts="{ts}" data-q="{E(search_text(r))}">\n'
             f'<a href="{E(r["url"])}" target="_blank" rel="sponsored nofollow noopener">\n'
-            f'  <span class="it-pic"><img src="{E(r["img"])}" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−{r["s"]}%</b></span>\n'
+            f'  <span class="it-pic"><img src="{E(r["img"])}" alt="" width="500" height="500" loading="lazy" decoding="async"><b class="off">−{r["s"]}%</b>{flags(r)}</span>\n'
             f'  <span class="it-name">{E(r["short"])}</span>\n'
             f'  <span class="it-price"><strong>{euro(r["nn"])}</strong> <s>{euro(r["on"])}</s></span>\n'
             f'</a></li>')
@@ -288,7 +288,7 @@ def main():
         print('<ul class="grid" id="grid"></ul>')
         print('<p class="empty">Le altre offerte di questi giorni sono sul canale Telegram.</p>')
     print(f'<p class="note" data-window="{window}">Aggiornato <time datetime="{loc.isoformat(timespec="minutes")}" data-ts="{int(now.timestamp())}" data-fmt="upd">oggi alle {loc.strftime("%H:%M")}</time>. I prezzi possono cambiare: vale quello che vedi su Amazon.</p>')
-    sys.stderr.write(f"home_offers v4: hero={len(hero)} griglia={len(grid)} finestra={window}h categorie="
+    sys.stderr.write(f"home_offers v5: hero={len(hero)} griglia={len(grid)} finestra={window}h categorie="
                      f"{ {k: sum(r['cat'] == k for r in grid) for k in CAT_LABEL} }\n")
 
 
