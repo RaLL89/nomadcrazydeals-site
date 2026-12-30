@@ -72,6 +72,9 @@ s{color:var(--muted);font-weight:400}
 .t-price{margin-top:4px;font-size:15px}.t-price strong{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .h0{grid-row:1/3}.h0 .t-name{font-size:20px}.h0 .t-price strong{font-size:40px}.h0 .off{font-size:28px;padding:10px 16px}
 .h1{background:var(--t2)}.h2{background:var(--t3)}
+/* con meno di tre offerte in alto i riquadri si allargano; senza nessuna resta il rimando al canale */
+.h0:nth-last-child(2){grid-column:1/3}.h1:nth-last-child(2){grid-row:1/3}
+.vuoto{display:none}.vuoto:only-child{display:flex;justify-content:center;grid-area:1/1/3/3;padding:var(--m);font-size:clamp(22px,2.4vw,34px);font-weight:700;line-height:1.2}
 
 /* catalogo */
 .cat{padding:clamp(72px,10vw,150px) var(--m) 0}
@@ -89,8 +92,8 @@ h2{font-size:clamp(36px,5.4vw,88px);font-weight:800;letter-spacing:-.04em;line-h
 .c1 .it-pic{background:var(--t1)}.c2 .it-pic{background:var(--t2)}.c3 .it-pic{background:var(--t3)}
 .it-pic img{width:100%;height:100%;object-fit:contain;mix-blend-mode:multiply;transition:transform .3s ease}
 .it a:hover img{transform:scale(1.07) rotate(-2deg)}
-.it-name{display:block;margin-top:12px;font-weight:500;font-size:17px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.it-price{display:block;margin-top:4px;font-size:15px}.it-price strong{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.it-name{overflow-wrap:anywhere;display:block;margin-top:12px;font-weight:500;font-size:17px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.it-price s,.t-price s{white-space:nowrap}.it-price{display:block;margin-top:4px;font-size:15px}.it-price strong{font-size:22px;font-weight:800;letter-spacing:-.02em}
 .it.big{grid-column:span 2;grid-row:span 2}.it.big.r{grid-column:3/span 2}.it.big a{height:100%;display:flex;flex-direction:column}.it.big .it-pic{aspect-ratio:auto;flex:1;min-height:300px}
 .it.big .off{font-size:26px;padding:10px 16px}.it.big .it-name{font-size:22px}.it.big .it-price strong{font-size:34px}
 .it[hidden]{display:none}
@@ -141,7 +144,7 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
 
 @media(max-width:900px){
 .hero{grid-template-columns:1fr;min-height:0}.hero-r{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;padding:12px}
-.h0{grid-column:1/3;grid-row:auto}.h0 .t-pic{height:46vw}.h1 .t-pic,.h2 .t-pic{height:30vw}.h0 .t-price strong{font-size:32px}
+.h0{grid-column:1/3;grid-row:auto}.h0 .t-pic{height:46vw}.h1 .t-pic,.h2 .t-pic{height:30vw}.h1:nth-last-child(2){grid-area:auto/1/auto/3}.h0 .t-price strong{font-size:32px}
 .hero-l{padding:14px 16px 16px;gap:26px}.soc{display:grid;grid-template-columns:1fr 1fr;gap:4px 16px;font-size:18px}.soc svg{width:34px;height:34px}.top nav a+a{display:none}.brand{font-size:18px}
 .hero{height:auto;max-height:none}.hero h1{font-size:clamp(34px,9.6vw,60px)}.hero-l p{margin:14px 0 22px}.hero .btn{display:block;text-align:center}
 .grid{grid-template-columns:1fr 1fr;gap:26px 8px}.it-name{font-size:15px}.it-price strong{font-size:19px}
@@ -155,6 +158,7 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
 .skip{position:absolute;left:-999px;top:0}.skip:focus{left:12px;top:12px;z-index:9;background:var(--ink);color:var(--bg);padding:12px 16px;font-weight:700}
 </style>
+<noscript><style>.tools{display:none}</style></noscript>
 </head>
 <body>
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -165,7 +169,7 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
       <nav><a href="#offerte">Offerte</a><a href="#domande">Domande</a></nav>
     </div>
     <div class="hero-t">
-      <h1 class="up">Le offerte <span class="hl">Amazon di oggi:</span></h1>
+      <h1 class="up">Le offerte <span class="hl">Amazon di questi giorni:</span></h1>
       <p class="up u2">I migliori sconti di Amazon.it, ogni giorno. Gratis, su Telegram.</p>
       <a class="btn up u3" href="https://t.me/NomadCrazyDeals" target="_blank" rel="noopener">Unisciti al canale</a>
     </div>
@@ -189,12 +193,13 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
   <span class="t-price"><strong>59,99 €</strong> <s>99,99 €</s></span>
 </a>
 <!--DEALS_END-->
+<a class="t vuoto" href="https://t.me/NomadCrazyDeals" target="_blank" rel="noopener">Le offerte di questi giorni sono sul canale Telegram.</a>
   </div>
 </header>
 
 <main id="main">
 <section class="cat" id="offerte">
-  <div class="cat-head"><h2>Tutte le offerte</h2><span id="count"></span></div>
+  <div class="cat-head"><h2>Tutte le offerte</h2><span id="count" role="status"></span></div>
   <div class="tools"><button type="button" class="chip on" aria-pressed="true" data-f="all">Tutte</button><button type="button" class="chip" aria-pressed="false" data-f="tech">Tech</button><button type="button" class="chip" aria-pressed="false" data-f="casa">Casa e cucina</button><button type="button" class="chip" aria-pressed="false" data-f="gaming">Gaming</button><button type="button" class="chip" aria-pressed="false" data-f="moda">Moda</button><button type="button" class="chip" aria-pressed="false" data-f="beauty">Beauty</button><button type="button" class="chip" aria-pressed="false" data-f="altro">Altro</button><button type="button" class="chip" aria-pressed="false" data-f="top">Dal 50% in su</button></div>
   <div class="tools t2"><input id="q" type="search" placeholder="Cerca un prodotto" aria-label="Cerca un prodotto"><select id="sort" aria-label="Ordina"><option value="recent">Più recenti</option><option value="off">Più scontate</option><option value="price">Prezzo più basso</option></select></div>
 <!--DEALS2_START-->
@@ -373,21 +378,46 @@ details p{padding:0 24px 24px;max-width:52ch;font-size:17px}
   <a class="ft ft5" href="https://t.me/NomadCrazyDeals" target="_blank" rel="noopener"><span>Unisciti<br>al canale</span><svg viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="5" aria-hidden="true"><path d="M14 58 58 14M24 14h34v34"/></svg></a>
 </footer>
 <script>
-(function(){var grid=document.getElementById('grid'),its=[].slice.call(grid.children),st={f:'all',q:'',s:'recent'};
-var chips=[].slice.call(document.querySelectorAll('.chip')),q=document.getElementById('q'),so=document.getElementById('sort');
-function big(i,n,tot){if(n%9===0&&tot-n>4){i.classList.add('big');if(n/9%2===1)i.classList.add('r')}}
-function run(){var vis=its.filter(function(i){var ok=st.f==='all'||(st.f==='top'?+i.dataset.off>=50:i.dataset.cat===st.f);
-return ok&&(!st.q||i.dataset.q.indexOf(st.q)>-1)});
+(function(){var grid=document.getElementById('grid'),hero=document.querySelector('.hero-r'),its=[].slice.call(grid.children),st={f:'all',q:[],s:'recent'};
+var chips=[].slice.call(document.querySelectorAll('.chip')),q=document.getElementById('q'),so=document.getElementById('sort'),empty=document.getElementById('empty'),nessuna=empty.textContent;
+var vuota=document.getElementById('vuota');if(vuota)vuota.remove();
+/* ricerca: senza maiuscole, accenti, apostrofi e trattini; le parole in qualunque ordine, al singolare o al plurale */
+function piano(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'\u2018\u2019`\u00b4]/g,'').replace(/[^a-z0-9]+/g,' ').trim()}
+function parole(s){return piano(s).split(' ').filter(function(w){return w&&!/^(d[aei]l?|del(la|le|lo)?|per|con|il|la|le|lo|e|a|in)$/.test(w)}).map(function(w,i,l){return{p:w,u:i?l[i-1]+w:w,r:w.length>4&&/[aeio]$/.test(w)?w.replace(/h?[aeio]$/,''):''}})}
+its.forEach(function(i){i.voci=piano(i.dataset.q||'').split(' ')});
+/* una parola cercata vale se comincia una parola del testo (LG non e' "del gelato", RAM non e' "programmi"); da 6 lettere anche se la chiude (capelli: asciugacapelli);
+   attaccata o staccata e' uguale (airfryer, air fryer). Per il plurale cambia solo la fine: letto trova letti, non palette */
+function trova(v,w){var r=w.r&&new RegExp('^'+w.r+'h?[aeio]?$');return v.some(function(x,i){if(x.indexOf(w.p)===0||x.indexOf(w.u)===0||(r&&r.test(x))||(w.p.length>5&&(x.slice(-w.p.length)===w.p||(w.r&&x.length>w.p.length+2&&new RegExp(w.r+'h?[aeio]$').test(x)))))return true;
+for(var j=i+1,u=x;j<v.length&&j<i+4;j++){u+=v[j];if(u===w.p||(w.p.length>4&&u.indexOf(w.p)===0))return true}return false})}
+function alto(i){return i.hasAttribute('data-alto')} /* copia di un'offerta gia' in apertura: esce solo se si cerca o si filtra */
+function tutte(){return st.f==='all'&&!st.q.length}
+function inapertura(){return tutte()&&st.s==='recent'} /* con un ordine scelto si elencano tutte, anche le tre in apertura */
+function big(i,n,tot){if(n%9===0&&tot-n>4){i.classList.add('big');if(n/9%2===1&&st.s==='recent')i.classList.add('r')}}
+/* le tre in apertura contano anche loro; senza ricerca una categoria vuota non deve dire "prova con un'altra parola" */
+function conta(n){var altrove=(hero.querySelector('.p-card')?'Le altre':'Le')+' offerte di questi giorni sono sul canale Telegram.';var t=inapertura()?n+hero.querySelectorAll('.p-card').length:n;document.getElementById('count').textContent=t+(t===1?' offerta':' offerte');empty.textContent=tutte()?altrove:st.q.length?(st.f==='all'?nessuna:'In questa categoria non c\'è. Prova a cercare in "Tutte".'):'Per ora qui non c\'è nessuna offerta.';empty.hidden=n>0}
+function run(){var vis=its.filter(function(i){if(alto(i)&&inapertura())return false;var ok=st.f==='all'||(st.f==='top'?+i.dataset.off>=50:i.dataset.cat===st.f);
+return ok&&st.q.every(function(w){return trova(i.voci,w)})});
 vis.sort(function(a,b){return st.s==='off'?b.dataset.off-a.dataset.off:st.s==='price'?a.dataset.price-b.dataset.price:b.dataset.ts-a.dataset.ts});
 its.forEach(function(i){i.hidden=true;i.classList.remove('big','r')});
-vis.forEach(function(i,n){i.hidden=false;i.classList.add('in');big(i,n,vis.length);grid.appendChild(i)});
-document.getElementById('count').textContent=vis.length+(vis.length===1?' offerta':' offerte');document.getElementById('empty').hidden=vis.length>0}
+var qui=document.activeElement;vis.forEach(function(i,n){i.hidden=false;i.classList.add('in');big(i,n,vis.length);grid.appendChild(i)});conta(vis.length);
+if(qui&&qui!==document.activeElement&&grid.contains(qui)&&!qui.closest('[hidden]'))qui.focus({preventScroll:true})}
+/* un'offerta finita sparisce da sola alla sua ora, anche se la pagina e' rimasta aperta; in alto la sostituisce la migliore della griglia */
+function finita(x){return +x.dataset.fine*1000<=Date.now()}
+function scade(){var su=[].slice.call(hero.querySelectorAll('.p-card')),via=su.concat(its).filter(finita);if(!via.length)return;
+via.forEach(function(x){x.remove()});its=its.filter(function(i){return!finita(i)});su=su.filter(function(x){return!finita(x)});
+its.filter(function(i){return!alto(i)}).sort(function(a,b){return b.dataset.p-a.dataset.p}).slice(0,3-su.length).forEach(function(i){
+var a=i.querySelector('a').cloneNode(true);a.dataset.fine=i.dataset.fine;a.querySelector('img').removeAttribute('loading');
+[].forEach.call(a.children,function(x){x.className=x.className.replace('it-','t-')});hero.insertBefore(a,hero.querySelector('.vuoto'));i.setAttribute('data-alto','');su.push(a)});
+su.forEach(function(a,n){a.className='p-card t h'+n});run()}
+function ore(){[].forEach.call(document.querySelectorAll('time[data-fmt=upd]'),function(t){var d=new Date(t.dataset.ts*1000),n=new Date(),p=function(x){return(x<10?'0':'')+x},hm=p(d.getHours())+':'+p(d.getMinutes());var g=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);t.textContent=g===0?'oggi alle '+hm:g===1?'ieri alle '+hm:'il '+d.getDate()+'/'+(d.getMonth()+1)+' alle '+hm})}
+function guarda(){scade();ore()}
 chips.forEach(function(c){c.addEventListener('click',function(){chips.forEach(function(x){x.classList.remove('on');x.setAttribute('aria-pressed','false')});c.classList.add('on');c.setAttribute('aria-pressed','true');st.f=c.dataset.f;run()})});
-q.addEventListener('input',function(){st.q=q.value.trim().toLowerCase();run()});so.addEventListener('change',function(){st.s=so.value;run()});
-its.forEach(function(i,n){big(i,n,its.length)});document.getElementById('count').textContent=its.length+(its.length===1?' offerta':' offerte');
+q.addEventListener('input',function(){st.q=parole(q.value);run()});so.addEventListener('change',function(){st.s=so.value;run()});
+var prime=its.filter(function(i){return!alto(i)});prime.forEach(function(i,n){big(i,n,prime.length)});conta(prime.length);
 [].forEach.call(document.querySelectorAll('[data-top]'),function(a){a.addEventListener('click',function(e){e.preventDefault();scrollTo(0,0)})});
-[].forEach.call(document.querySelectorAll('.tm[data-end]'),function(f){if(+f.dataset.end*1000<Date.now())f.remove()});
-[].forEach.call(document.querySelectorAll('time[data-fmt=upd]'),function(t){var d=new Date(t.dataset.ts*1000),n=new Date(),p=function(x){return(x<10?'0':'')+x},hm=p(d.getHours())+':'+p(d.getMinutes());var g=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);t.textContent=g===0?'oggi alle '+hm:g===1?'ieri alle '+hm:'il '+d.getDate()+'/'+(d.getMonth()+1)+' alle '+hm});})();
+guarda();setInterval(guarda,15000);document.addEventListener('visibilitychange',guarda);
+/* tornando indietro il browser rimette parola e ordinamento nei campi: si applicano anche all'elenco */
+addEventListener('pageshow',function(){st.q=parole(q.value);st.s=so.value;guarda();if(st.q.length||st.s!=='recent')run()})})();
 
 (function(){var els=[].slice.call(document.querySelectorAll('[data-r]'));
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
